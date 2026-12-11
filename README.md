@@ -29,6 +29,13 @@ Each pattern follows the structure required by the assignment, but uses its own 
 | Mediator | Store staff chat where employees of the e-shop, branch store and warehouse talk only through the chat room | `mediator.MediatorDemo` |
 | Proxy | Caching proxy in front of a supplier database of phone specs, so repeated lookups skip another load | `proxy.ProxyDemo` |
 
+### Exercise 4 - Behavioral patterns
+
+| Pattern | Example | Run |
+|---|---|---|
+| Observer | Customers subscribe to back-in-stock alerts by email or SMS and the store notifies them when a phone arrives | `observer.ObserverDemo` |
+| Strategy | Planning an order delivery by courier, to a pickup point or for store pickup, switchable at runtime | `strategy.StrategyDemo` |
+
 ## Running
 
 Requirements: Java 21, no external libraries.
