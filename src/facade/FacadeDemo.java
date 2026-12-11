@@ -19,5 +19,12 @@ public class FacadeDemo {
 
         System.out.println();
         eliskaOrder.ifPresent(eshop::cancelOrder);
+
+        System.out.println();
+        try {
+            eliskaOrder.ifPresent(eshop::cancelOrder);
+        } catch (IllegalStateException e) {
+            System.out.println("Cannot cancel again: " + e.getMessage());
+        }
     }
 }

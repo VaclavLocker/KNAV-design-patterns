@@ -29,10 +29,19 @@ public final class Bundle implements CatalogItem {
     @Override
     public void add(CatalogItem item) {
         Objects.requireNonNull(item, "Item is required");
-        if (item == this) {
-            throw new IllegalArgumentException("A bundle cannot contain itself");
+        if (item == this || item instanceof Bundle bundle && bundle.containsNested(this)) {
+            throw new IllegalArgumentException("A bundle cannot contain itself, not even through nested bundles");
         }
         items.add(item);
+    }
+
+    private boolean containsNested(CatalogItem target) {
+        for (CatalogItem child : items) {
+            if (child == target || child instanceof Bundle bundle && bundle.containsNested(target)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override

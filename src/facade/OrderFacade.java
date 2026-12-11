@@ -1,7 +1,9 @@
 package facade;
 
+import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 
 public final class OrderFacade {
 
@@ -9,6 +11,7 @@ public final class OrderFacade {
     private final PaymentService payment;
     private final ShippingService shipping;
     private final EmailService email;
+    private final Set<String> activeOrders = new HashSet<>();
 
     public OrderFacade(InventoryService inventory, PaymentService payment,
                        ShippingService shipping, EmailService email) {
@@ -33,11 +36,16 @@ public final class OrderFacade {
         payment.charge(customer, priceCzk);
         String trackingNumber = shipping.createShipment(customer, model);
         email.send(customer, "Your " + model + " is on its way, tracking number " + trackingNumber + ".");
+        activeOrders.add(trackingNumber);
         return Optional.of(new Order(customer, model, priceCzk, trackingNumber));
     }
 
     public void cancelOrder(Order order) {
         Objects.requireNonNull(order, "Order is required");
+        if (!activeOrders.remove(order.trackingNumber())) {
+            throw new IllegalStateException(
+                    "Order " + order.trackingNumber() + " is not active, it was already cancelled or never placed");
+        }
 
         System.out.println("Cancelling order: " + order.model() + " for " + order.customer());
         shipping.cancelShipment(order.trackingNumber());

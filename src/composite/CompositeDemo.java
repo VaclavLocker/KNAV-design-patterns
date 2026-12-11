@@ -35,5 +35,12 @@ public class CompositeDemo {
         } catch (UnsupportedOperationException e) {
             System.out.println("\nCannot add to " + phone.getName() + ": " + e.getMessage());
         }
+
+        try {
+            chargingKit.add(starterPack);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Cannot add " + starterPack.getName() + " to " + chargingKit.getName()
+                    + ": " + e.getMessage());
+        }
     }
 }
