@@ -22,6 +22,13 @@ Each pattern follows the structure required by the assignment, but uses its own 
 | Composite | Product catalog where bundles contain products or other bundles and sum their prices | `composite.CompositeDemo` |
 | Facade | Placing and cancelling an order through one facade over inventory, payment, shipping and email services | `facade.FacadeDemo` |
 
+### Exercise 3 - Behavioral patterns and Proxy
+
+| Pattern | Example | Run |
+|---|---|---|
+| Mediator | Store staff chat where employees of the e-shop, branch store and warehouse talk only through the chat room | `mediator.MediatorDemo` |
+| Proxy | Caching proxy in front of a supplier database of phone specs, so repeated lookups skip another load | `proxy.ProxyDemo` |
+
 ## Running
 
 Requirements: Java 21, no external libraries.

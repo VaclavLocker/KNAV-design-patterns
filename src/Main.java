@@ -2,7 +2,9 @@ import bridge.BridgeDemo;
 import builder.BuilderDemo;
 import composite.CompositeDemo;
 import facade.FacadeDemo;
+import mediator.MediatorDemo;
 import prototype.PrototypeDemo;
+import proxy.ProxyDemo;
 import singleton.SingletonDemo;
 
 public class Main {
@@ -24,5 +26,11 @@ public class Main {
 
         System.out.println("\n=== Facade ===");
         FacadeDemo.main(args);
+
+        System.out.println("\n=== Mediator ===");
+        MediatorDemo.main(args);
+
+        System.out.println("\n=== Proxy ===");
+        ProxyDemo.main(args);
     }
 }
